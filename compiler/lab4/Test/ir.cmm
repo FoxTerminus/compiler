@@ -1,0 +1,38 @@
+FUNCTION main :
+DEC a 4
+t0 := #0
+a := t0
+DEC b 4
+t1 := #1
+b := t1
+DEC i 4
+t2 := #0
+i := t2
+DEC n 4
+READ t3
+n := t3
+LABEL label0 :
+t4 := i
+t5 := n
+IF t4 < t5 GOTO label1
+GOTO label2
+LABEL label1 :
+DEC c 4
+t7 := a
+t8 := b
+t6 := t7 + t8
+c := t6
+t9 := b
+WRITE t9
+t10 := b
+a := t10
+t11 := c
+b := t11
+t13 := i
+t14 := #1
+t12 := t13 + t14
+i := t12
+GOTO label0
+LABEL label2 :
+t15 := #0
+RETURN t15

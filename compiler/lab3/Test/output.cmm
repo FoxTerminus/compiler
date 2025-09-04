@@ -1,0 +1,97 @@
+FUNCTION isDivisibleBy :
+PARAM numParam
+PARAM divisorParam
+DEC quotient 4
+t0 := divisorParam
+t1 := #0
+IF t0 <= t1 GOTO label0
+GOTO label1
+LABEL label0 :
+t2 := #0
+RETURN t2
+LABEL label1 :
+t3 := divisorParam
+t4 := #1
+IF t3 == t4 GOTO label2
+GOTO label3
+LABEL label2 :
+t5 := #1
+RETURN t5
+LABEL label3 :
+t7 := numParam
+t8 := divisorParam
+t6 := t7 / t8
+quotient := t6
+t11 := quotient
+t12 := divisorParam
+t9 := t11 * t12
+t10 := numParam
+IF t9 == t10 GOTO label4
+GOTO label5
+LABEL label4 :
+t13 := #1
+RETURN t13
+GOTO label6
+LABEL label5 :
+t14 := #0
+RETURN t14
+LABEL label6 :
+FUNCTION isPrimeFunc :
+PARAM numberParam
+DEC divisorVar 4
+t15 := #2
+divisorVar := t15
+DEC checkLimit 4
+t16 := numberParam
+t17 := #1
+IF t16 <= t17 GOTO label7
+GOTO label8
+LABEL label7 :
+t18 := #0
+RETURN t18
+LABEL label8 :
+t22 := numberParam
+t23 := #2
+t20 := t22 / t23
+t21 := #1
+t19 := t20 + t21
+checkLimit := t19
+LABEL label9 :
+t24 := divisorVar
+t25 := checkLimit
+IF t24 < t25 GOTO label10
+GOTO label11
+LABEL label10 :
+t28 := numberParam
+t29 := divisorVar
+ARG t29
+ARG t28
+t26 := CALL isDivisibleBy
+t27 := #1
+IF t26 == t27 GOTO label12
+GOTO label13
+LABEL label12 :
+t30 := #0
+RETURN t30
+LABEL label13 :
+t32 := divisorVar
+t33 := #1
+t31 := t32 + t33
+divisorVar := t31
+GOTO label9
+LABEL label11 :
+t34 := #1
+RETURN t34
+FUNCTION main :
+DEC numToCheck 4
+DEC primeResult 4
+READ t35
+numToCheck := t35
+t37 := numToCheck
+ARG t37
+t36 := CALL isPrimeFunc
+primeResult := t36
+t38 := primeResult
+WRITE t38
+t39 := #0
+RETURN t39
